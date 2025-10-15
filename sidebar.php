@@ -18,7 +18,7 @@
         </li>
         <li class="nav-item">
             <a class="nav-link" href="viewpresensi.php">
-        <i class="fas fa-calendar-check"></i>📅 View Presensi</a>
+                <i class="fas fa-calendar-check"></i>📅 View Presensi</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="viewpengajuan.php">📑 Pengajuan Izin/Sakit</a>
@@ -40,7 +40,7 @@
                 📋 Riwayat
             </a>
             <ul class="dropdown-menu show-on-sidebar">
-                <li><a class="dropdown-item" href="logtambah.php">Log Tambah Pegawai</a></li>
+                <li><a class="dropdown-item" href="logtambahpegawai.php">Log Tambah Pegawai</a></li>
                 <li><a class="dropdown-item" href="logeditpegawai.php">Log Edit Pegawai</a></li>
                 <li><a class="dropdown-item" href="loghapuspegawai.php">Log Hapus Pegawai</a></li>
             </ul>
@@ -60,6 +60,7 @@
         display: flex;
         margin: 0;
     }
+
     .sidebar {
         width: 250px;
         background-color: #343a40;
@@ -67,14 +68,17 @@
         min-height: 100vh;
         padding-top: 30px;
     }
+
     .sidebar .nav-link {
         color: white;
         padding: 12px 20px;
     }
+
     .sidebar .nav-link:hover {
         background-color: #495057;
         color: white;
     }
+
     .sidebar .dropdown-menu.show-on-sidebar {
         position: static;
         float: none;
@@ -82,10 +86,12 @@
         border: none;
         box-shadow: none;
     }
+
     .sidebar .dropdown-item {
         color: white;
         padding-left: 40px;
     }
+
     .sidebar .dropdown-item:hover {
         background-color: #6c757d;
     }

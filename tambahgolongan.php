@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Semua kolom harus diisi.";
     } else {
         $insert = mysqli_query($conn, "
-            INSERT INTO tb_gol (gol, keterangan, gajipokok)
+            INSERT INTO tbgol (gol, keterangan, gajipokok)
             VALUES ('$gol', '$keterangan', '$gajipokok')
         ");
         if ($insert) {
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 confirmButtonText: 'OK'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location = 'viewgolongan.php'; 
+                    window.location = 'viewgolongan.php';
                 }
             });
         </script>

@@ -119,7 +119,7 @@ include 'koneksi.php';
                     $where = "WHERE MONTH(g.tanggal) = $bulan AND YEAR(g.tanggal) = $tahun";
                 }
 
-                $sql = "SELECT g.*, p.nama FROM tb_gaji g JOIN tb_pegawai p ON g.nip = p.nip $where ORDER BY g.tanggal DESC";
+                $sql = "SELECT g.*, p.nama FROM tbgaji g JOIN tbpegawai p ON g.nip = p.nip $where ORDER BY g.tanggal DESC";
                 $result = mysqli_query($conn, $sql);
                 $no = 1;
                 while ($row = mysqli_fetch_assoc($result)) {
@@ -128,9 +128,9 @@ include 'koneksi.php';
                 <td>{$row['tanggal']}</td>
                 <td>{$row['nip']}</td>
                 <td>{$row['nama']}</td>
-                <td>Rp " . number_format($row['total_gaji'], 0, ',', '.') . "</td>
+                <td>Rp " . number_format($row['totalgaji'], 0, ',', '.') . "</td>
                 <td>
-                    <a href='slipgaji.php?idgaji={$row['id']}' target='_blank' class='btn btn-primary btn-sm'>📄 Slip</a>
+                    <a href='slipgaji.php?idgaji={$row['idgaji']}' target='_blank' class='btn btn-primary btn-sm'>📄 Slip</a>
                 </td>
             </tr>";
                     $no++;

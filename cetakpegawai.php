@@ -48,9 +48,9 @@ include 'koneksi.php';
                 p.nama,
                 g.keterangan AS keterangangol,
                 d.keterangan AS keteranganpend
-            FROM tb_pegawai p
-            JOIN tb_gol g ON p.gol = g.gol
-            JOIN tb_pendidikan d ON p.pendidikan = d.pendidikan
+            FROM tbpegawai p
+            JOIN tbgol g ON p.gol = g.gol
+            JOIN tbpendidikan d ON p.pendidikan = d.pendidikan
             ORDER BY p.nip
         ";
 
@@ -69,7 +69,7 @@ include 'koneksi.php';
 
         <div class="no-print text-end mt-4">
             <button onclick="window.print()" class="btn btn-primary">🖨 Print</button>
-            <a href="view_pegawai.php" class="btn btn-secondary">← Kembali</a>
+            <a href="viewpegawai.php" class="btn btn-secondary">← Kembali</a>
         </div>
     </div>
 

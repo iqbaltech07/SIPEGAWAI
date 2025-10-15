@@ -12,7 +12,7 @@ $tahun = isset($_GET['tahun']) ? intval($_GET['tahun']) : date('Y');
 $bulanNama = date('F', mktime(0, 0, 0, $bulan, 1));
 $where = "WHERE MONTH(g.tanggal) = $bulan AND YEAR(g.tanggal) = $tahun";
 
-$sql = "SELECT g.*, p.nama FROM tb_gaji g JOIN tb_pegawai p ON g.nip = p.nip $where ORDER BY g.tanggal";
+$sql = "SELECT g.*, p.nama FROM tbgaji g JOIN tbpegawai p ON g.nip = p.nip $where ORDER BY g.tanggal";
 $result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
@@ -54,9 +54,9 @@ $result = mysqli_query($conn, $sql);
                     <td>{$row['tanggal']}</td>
                     <td>{$row['nip']}</td>
                     <td>{$row['nama']}</td>
-                    <td>Rp " . number_format($row['total_gaji'], 0, ',', '.') . "</td>
+                    <td>Rp " . number_format($row['totalgaji'], 0, ',', '.') . "</td>
                 </tr>";
-                    $totalSeluruh += $row['total_gaji'];
+                    $totalSeluruh += $row['totalgaji'];
                     $no++;
                 }
                 ?>

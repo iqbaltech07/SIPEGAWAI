@@ -16,7 +16,7 @@ if (!isset($_GET['nip'])) {
 $nip = $_GET['nip'];
 
 // Ambil data sebelum dihapus
-$cek = mysqli_query($conn, "SELECT * FROM tb_pegawai WHERE nip = '$nip'");
+$cek = mysqli_query($conn, "SELECT * FROM tbpegawai WHERE nip = '$nip'");
 if (mysqli_num_rows($cek) === 0) {
     echo "<script>alert('Data tidak ditemukan!'); window.location='viewpegawai.php';</script>";
     exit;
@@ -36,7 +36,7 @@ mysqli_query($conn, "
 ");
 
 // Hapus data pegawai
-$hapus = mysqli_query($conn, "DELETE FROM tb_pegawai WHERE nip = '$nip'");
+$hapus = mysqli_query($conn, "DELETE FROM tbpegawai WHERE nip = '$nip'");
 
 if ($hapus) {
     echo "<script>alert('Data pegawai berhasil dihapus!'); window.location='viewpegawai.php';</script>";

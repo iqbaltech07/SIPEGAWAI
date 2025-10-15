@@ -19,11 +19,11 @@ if (!$bulan || !$tahun) {
 // Ambil daftar pegawai yang BELUM digaji di bulan & tahun yang dipilih
 $queryPegawai = "
     SELECT p.nip, g.gajipokok, d.tunjangan_pendidikan
-    FROM tb_pegawai p
-    JOIN tb_gol g ON p.gol = g.gol
-    JOIN tb_pendidikan d ON p.pendidikan = d.pendidikan
+    FROM tbpegawai p
+    JOIN tbgol g ON p.gol = g.gol
+    JOIN tbpendidikan d ON p.pendidikan = d.pendidikan
     WHERE p.nip NOT IN (
-        SELECT nip FROM tb_gaji WHERE MONTH(tanggal) = '$bulan' AND YEAR(tanggal) = '$tahun'
+        SELECT nip FROM tbgaji WHERE MONTH(tanggal) = '$bulan' AND YEAR(tanggal) = '$tahun'
     )
 ";
 $result = mysqli_query($conn, $queryPegawai);
@@ -45,7 +45,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
     // Insert ke tabel gaji
     $insert = "
-        INSERT INTO tb_gaji (nip, tanggal, total_gaji)
+        INSERT INTO tbgaji (nip, tanggal, totalgaji)
         VALUES ('$nip', '$tanggalSekarang', '$total')
     ";
     if (mysqli_query($conn, $insert)) {
@@ -59,4 +59,3 @@ if ($sukses > 0) {
 } else {
     echo "<script>alert('Gagal generate gaji.'); history.back();</script>";
 }
-?>

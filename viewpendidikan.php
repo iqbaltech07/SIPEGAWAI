@@ -38,7 +38,7 @@ include 'koneksi.php';
             <tbody>
                 <?php
                 $query = "
-            SELECT * FROM tb_pendidikan";
+            SELECT * FROM tbpendidikan";
 
                 $result = mysqli_query($conn, $query);
                 while ($row = mysqli_fetch_assoc($result)) {
