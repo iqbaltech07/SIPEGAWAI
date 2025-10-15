@@ -1,0 +1,61 @@
+<?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
+}
+include 'koneksi.php';
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Data Golongan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <?php include 'sidebar.php'; ?>
+
+
+    <!-- Konten -->
+    <div class="container mt-5">
+        <h2 class="mb-4">Data Golongan</h2>
+
+        <div class="mb-3 d-flex justify-content-between">
+            <a href="tambahgolongan.php" class="btn btn-success">+ Tambah Golongan</a>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Golongan</th>
+                    <th>Keterangan</th>
+                    <th>Gaji Pokok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                $query = "
+            SELECT * FROM tb_gol";
+
+                $result = mysqli_query($conn, $query);
+                while ($row = mysqli_fetch_assoc($result)) {
+                    echo "<tr>
+                <td>{$row['gol']}</td>
+                <td>{$row['keterangan']}</td>
+                <td>{$row['gajipokok']}</td>
+                <td>
+                    <a href='editpegawai.php?nip={$row['gol']}' class='btn btn-warning btn-sm'>Edit</a>
+                    <a href='hapuspegawai.php?nip={$row['gol']}' class='btn btn-danger btn-sm' onclick=\"return confirm('Yakin ingin menghapus data ini?');\">Delete</a>
+                </td>
+            </tr>";
+                }
+                ?>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
